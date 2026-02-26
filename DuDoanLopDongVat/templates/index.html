@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự đoán lớp động vật</title>
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='DuDoan.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            margin: 0;
+            padding: 0;
+            font-family: Roboto, Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2em;
+            color: seagreen;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        form {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            margin: 25px;
+            width: 50%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        label, input {
+            display: block;
+            width: 100%;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid seagreen;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: seagreen;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+    </style>
+</head>
+<body>
+    <form action="/predict" method="post">
+        <h1>Dự đoán lớp động vật</h1>
+
+        <label for="hair">Tóc (1: Có, 0: Không):</label>
+        <input type="text" id="hair" name="hair" placeholder="Nhập giá trị" required>
+
+        <label for="feathers">Lông vũ (1: Có, 0: Không):</label>
+        <input type="text" id="feathers" name="feathers" placeholder="Nhập giá trị" required>
+
+        <label for="eggs">Trứng (1: Có, 0: Không):</label>
+        <input type="text" id="eggs" name="eggs" placeholder="Nhập giá trị" required>
+
+        <label for="milk">Sữa (1: Có, 0: Không):</label>
+        <input type="text" id="milk" name="milk" placeholder="Nhập giá trị" required>
+
+        <label for="airborne">Bay được (1: Có, 0: Không):</label>
+        <input type="text" id="airborne" name="airborne" placeholder="Nhập giá trị" required>
+
+        <label for="aquatic">Thủy sinh (1: Có, 0: Không):</label>
+        <input type="text" id="aquatic" name="aquatic" placeholder="Nhập giá trị" required>
+
+        <label for="predator">Ăn thịt (1: Có, 0: Không):</label>
+        <input type="text" id="predator" name="predator" placeholder="Nhập giá trị" required>
+
+        <label for="toothed">Có răng (1: Có, 0: Không):</label>
+        <input type="text" id="toothed" name="toothed" placeholder="Nhập giá trị" required>
+
+        <label for="backbone">Xương sống (1: Có, 0: Không):</label>
+        <input type="text" id="backbone" name="backbone" placeholder="Nhập giá trị" required>
+
+        <label for="breathes">Thở được (1: Có, 0: Không):</label>
+        <input type="text" id="breathes" name="breathes" placeholder="Nhập giá trị" required>
+
+        <label for="venomous">Có nọc độc (1: Có, 0: Không):</label>
+        <input type="text" id="venomous" name="venomous" placeholder="Nhập giá trị" required>
+
+        <label for="fins">Vây (1: Có, 0: Không):</label>
+        <input type="text" id="fins" name="fins" placeholder="Nhập giá trị" required>
+
+        <label for="legs">Số chân (0, 2, 4, 6, 8):</label>
+        <input type="text" id="legs" name="legs" placeholder="Nhập số chân" required>
+
+        <label for="tail">Có đuôi (1: Có, 0: Không):</label>
+        <input type="text" id="tail" name="tail" placeholder="Nhập giá trị" required>
+
+        <label for="domestic">Thuần hóa (1: Có, 0: Không):</label>
+        <input type="text" id="domestic" name="domestic" placeholder="Nhập giá trị" required>
+
+        <label for="catsize">Cỡ giống mèo (1: Có, 0: Không):</label>
+        <input type="text" id="catsize" name="catsize" placeholder="Nhập giá trị" required>
+
+        <button type="submit">Dự đoán</button>
+    </form>
+</body>
+</html>
